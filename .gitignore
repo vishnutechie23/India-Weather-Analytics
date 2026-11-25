@@ -1,0 +1,19 @@
+# Large datasets
+data/raw/*.zip
+data/raw/*.geojson
+data/final/*.csv
+data/final/*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Environment
+.env
+venv/
+.venv/
+
+# System files
+.DS_Store
+Thumbs.db
