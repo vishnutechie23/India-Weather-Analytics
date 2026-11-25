@@ -1,0 +1,15 @@
+requests.get() sends a request to the Geocoding API.
+params passes Mumbai as the search city.
+.json() converts the API response into Python data.
+
+Understand the API response
+- requests.get() sends an HTTP GET request.
+- response.json() converts JSON into a Python dictionary.
+- data["current"] extracts the current weather section.
+- data["current"]["temperature_2m"] accesses a specific measurement.
+
+
+weather_records stores each city's weather data.
+pd.DataFrame() converts the records into a table.
+to_csv() exports the dataset for Tableau.
+
