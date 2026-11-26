@@ -1,6 +1,6 @@
-
 -- India Weather Analytics
 -- State-wise Yearly Weather Summary
+-- Combines all districts within each state to create one record per state per year.
 /* compare states year by year using:
 - Total rainfall
 - Average temperature
@@ -46,4 +46,6 @@ GROUP BY
     state,
     year;
 
-
+-- total rows
+SELECT COUNT(*)
+FROM analytics.vw_state_yearly_summary;

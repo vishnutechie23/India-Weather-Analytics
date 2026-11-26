@@ -54,3 +54,8 @@ GROUP BY
     district,
     state,
     year;
+
+-- Total rows
+SELECT COUNT(*)
+FROM analytics.vw_temperature_analysis;
+

@@ -45,3 +45,16 @@ GROUP BY
     year,
     month,
     month_name;
+
+-- verify view
+SELECT COUNT(*)
+FROM analytics.vw_district_monthly_summary;
+
+-- records 
+SELECT *
+FROM analytics.vw_district_monthly_summary
+WHERE district = 'MORBI'
+  AND state = 'GUJARAT'
+  AND year = 2000
+ORDER BY month;
+

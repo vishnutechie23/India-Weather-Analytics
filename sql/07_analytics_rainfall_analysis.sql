@@ -49,3 +49,8 @@ GROUP BY
     district,
     state,
     year;
+
+
+-- row count
+SELECT COUNT(*)
+FROM analytics.vw_rainfall_analysis;
