@@ -1,10 +1,8 @@
 # Data Quality Report
 
-## 1. Introduction
+## 1. Overview
 
-Data quality checks are important to make sure the dataset is suitable for analysis.
-
-In this project, I used Python and Pandas to check missing values, duplicate records, incorrect values, date coverage, and temperature consistency.
+Python and Pandas were used to check the final weather dataset for missing values, duplicate records, invalid rainfall values, temperature issues, and data coverage.
 
 ## 2. Dataset Summary
 
@@ -16,74 +14,36 @@ In this project, I used Python and Pandas to check missing values, duplicate rec
 | Start Date | 2000-01-01 |
 | End Date | 2024-12-31 |
 
-## 3. Missing Values Check
+## 3. Data Quality Results
 
-I checked all columns for missing values.
-
-<badge color="success">Passed</badge>
-
-- Total missing values: 0
-- All 23 columns have complete values.
-
-## 4. Duplicate Records Check
-
-I checked the final dataset for duplicate rows.
-
-<badge color="success">Passed</badge>
-
-- Duplicate rows: 0
-
-## 5. Rainfall Validation
-
-I checked rainfall values to identify negative values.
-
-<badge color="success">Passed</badge>
-
-- Negative rainfall records: 0
-- Minimum rainfall: 0 mm
-- Maximum rainfall: 587.07 mm
-
-## 6. Temperature Validation
-
-I checked the relationship between maximum, minimum, and mean temperature.
-
-| Check | Result |
+| Validation | Result |
 |---|---:|
-| Maximum temperature below minimum temperature | 9 |
-| Mean temperature outside minimum and maximum temperature | 0 |
+| Missing values | 0 |
+| Duplicate rows | 0 |
+| Negative rainfall records | 0 |
+| Minimum rainfall | 0 mm |
+| Maximum rainfall | 587.07 mm |
+| Maximum temperature below minimum temperature | 9 records |
+| Mean temperature outside minimum and maximum | 0 records |
 
-The 9 records where maximum temperature was lower than minimum temperature were marked as `Review` in the `temperature_quality` column.
+The 9 temperature records were marked as `Review` in the `temperature_quality` column. Original values were kept unchanged.
 
-The original values were kept unchanged.
+## 4. District Coverage
 
-## 7. Data Coverage
-
-| Attribute | Result |
+| Details | Result |
 |---|---:|
-| Weather data districts | 726 |
-| District mapping records | 742 |
-| Districts without available weather files | 16 |
+| Districts in mapping file | 742 |
+| Districts with weather data | 726 |
+| Districts without weather files | 16 |
 | Data frequency | Daily |
 | Analysis period | 2000–2024 |
 
-The 16 districts without weather files were not given artificial or estimated weather records.
+No artificial weather records were created for the 16 districts without available weather files.
 
-## 8. Final Quality Check
-
-| Validation | Result |
-|---|---|
-| Missing values | Passed |
-| Duplicate records | Passed |
-| Negative rainfall | Passed |
-| Date range | Passed |
-| District mapping | Passed |
-| Temperature consistency | 9 records marked for review |
-
-## 9. Conclusion
+## 5. Conclusion
 
 The final dataset contains 6,629,832 records across 726 districts, with no missing values or duplicate rows.
 
-A total of 9 temperature records were identified for review. These records were retained without changing their original values.
+Nine temperature records were marked for review without changing their original values.
 
-The dataset is prepared for further analysis using PostgreSQL, SQL, and Tableau.
-
+The dataset is ready for PostgreSQL, SQL analysis, and Power BI dashboards.
