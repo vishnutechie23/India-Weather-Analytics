@@ -1,117 +1,35 @@
-# India Weather Analytics – Project Workflow
+# India Weather Analytics – Project Flow
 
 ## Project Objective
-Analyze historical district-level weather patterns across India from 2000 to 2024 using Python, PostgreSQL, SQL, and Tableau.
+Analyze district-level weather patterns across India from 2000 to 2024.
 
 ## Technology Stack
-- **Python:** Data inspection, cleaning, validation, and feature engineering.
-- **Pandas:** Data manipulation and processing.
-- **PostgreSQL:** Data storage, database management, and SQL analysis.
-- **SQL:** Data validation, aggregation, and analytical queries.
-- **Tableau Public:** Interactive dashboards and visualizations.
-- **Git & GitHub:** Version control and project documentation.
+- Python & Pandas – Data cleaning and feature engineering
+- PostgreSQL & SQL – Data storage and analysis
+- Power BI – Interactive dashboards
+- Git & GitHub – Version control and documentation
 
 ## Project Workflow
 
-### 1. Data Collection
-- Obtain the INDmet District Data dataset from Zenodo.
-- Extract district-wise daily weather records.
-- Collect district mapping data.
-- Obtain supplementary district master data and geographical boundaries from government sources.
+1. **Data Collection** – INDmet weather dataset and district mapping.
+2. **Data Preparation** – Cleaning, validation and missing-value checks.
+3. **Feature Engineering** – Rainfall, temperature, seasonal and anomaly features.
+4. **Geographical Processing** – District mapping and coordinates.
+5. **PostgreSQL** – Database creation and data loading.
+6. **SQL Analysis** – District-wise, state-wise and seasonal analysis.
+7. **Power BI Dashboard** – Four interactive pages:
+   - India Weather Overview
+   - Rainfall Analysis
+   - Temperature Analysis
+   - Seasonal & District Insights
+8. **Deployment** – Documentation and GitHub repository.
 
-### 2. Data Inspection
-- Inspect raw datasets and their structures.
-- Check column names, data types, missing values, and duplicate records.
-- Identify available districts and date coverage.
-- Validate district IDs against the mapping file.
+## Project Pipeline
 
-### 3. Data Cleaning and Preparation
-- Combine daily weather files for all available districts.
-- Attach district and state information using district IDs.
-- Validate dates, weather values, and data consistency.
-- Identify suspicious temperature records without modifying original observations.
-- Filter the main analytical dataset to 2000–2024.
+**Data Collection → Python Processing → Feature Engineering → PostgreSQL → SQL Analysis → Power BI Dashboard → GitHub & Portfolio**
 
-### 4. Feature Engineering
-Create additional analytical features:
-- Year, month, month name, quarter, and season.
-- Rainfall intensity categories.
-- Temperature range and temperature categories.
-- Hot-day and cold-day indicators.
-- Rainy-day and extreme-rainfall indicators.
-- Monthly-baseline temperature anomalies.
-- Monthly-baseline rainfall deviations.
-
-### 5. Geographical Data Preparation
-- Clean the district master dataset.
-- Match district records with geographical boundaries.
-- Generate district representative-point coordinates.
-- Fill missing coordinates for newly formed districts using geocoding.
-- Prepare geographical data for mapping and visualization.
-
-### 6. Final Data Validation and Export
-- Verify record counts and date coverage.
-- Check missing values and duplicate records.
-- Validate engineered features.
-- Export the final dataset in CSV and Parquet formats.
-- Keep Parquet as the primary analytical data file.
-
-### 7. PostgreSQL Database
-- Create the project database.
-- Design appropriate tables and data types.
-- Import the final weather dataset.
-- Import supporting district and geographical datasets where required.
-- Create indexes and validate imported records.
-
-### 8. SQL Analysis
-Perform analytical queries to investigate:
-- State-wise and district-wise weather patterns.
-- Annual and monthly temperature trends.
-- Rainfall distribution and seasonal patterns.
-- Extreme rainfall events.
-- Hot and cold days.
-- Temperature anomalies and rainfall deviations.
-- District-level comparisons.
-
-### 9. Tableau Public Dashboards
-Develop interactive dashboards:
-
-1. **India Weather Overview**
-   - Overall weather KPIs.
-   - India district-level weather map.
-   - Temperature and rainfall trends.
-
-2. **State and District Analysis**
-   - State-wise comparisons.
-   - District-level temperature and rainfall.
-   - Geographical distribution.
-
-3. **Historical Weather Trends**
-   - Annual and monthly temperature trends.
-   - Long-term weather patterns.
-   - Temperature anomalies.
-
-4. **Rainfall and Seasonal Analysis**
-   - Seasonal rainfall patterns.
-   - Rainfall intensity distribution.
-   - Extreme rainfall events.
-
-### 10. Documentation and Deployment
-- Prepare project documentation.
-- Add data dictionary and methodology.
-- Document data quality checks and limitations.
-- Include SQL queries and key findings.
-- Publish source code and documentation on GitHub.
-- Publish interactive dashboards on Tableau Public.
-- Add the project to the portfolio.
-
-## Final Project Pipeline
-
-**Data Sources → Python Data Processing → Feature Engineering → Final Dataset → PostgreSQL → SQL Analysis → Tableau Public → GitHub & Portfolio**
-
-## Important Data Limitations
-- The INDmet dataset contains district-level modelled/reconstructed weather estimates, not direct observations from weather stations in every district.
-- Weather coverage is available for 726 districts, while the source district mapping contains 742 districts.
-- The main analytical period is 2000–2024.
-- Temperature categories and monthly-baseline deviations are project-defined analytical features, not official meteorological classifications.
-- Missing weather records are not artificially generated.
+## Data Limitations
+- Weather estimates cover 726 districts.
+- District mapping contains 742 districts.
+- Data period: 2000–2024.
+- Weather values are district-level modelled/reconstructed estimates, not direct station observations for every district.
