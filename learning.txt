@@ -1,15 +1,38 @@
-requests.get() sends a request to the Geocoding API.
-params passes Mumbai as the search city.
-.json() converts the API response into Python data.
+India Weather Analytics 
+Learning part : 
 
-Understand the API response
-- requests.get() sends an HTTP GET request.
-- response.json() converts JSON into a Python dictionary.
-- data["current"] extracts the current weather section.
-- data["current"]["temperature_2m"] accesses a specific measurement.
+Python -
+- Learned how to inspect large datasets using Pandas.
+- Checked rows, columns, data types and missing values.
+- Cleaned district names and handled inconsistent data.
+- Worked on missing district coordinates.
+- Used Python scripts for data cleaning and preprocessing.
+- Saved processed data in CSV and Parquet formats.
 
+PostgreSQL-
+- Learned how to create a database and schemas.
+- Created staging tables for weather data.
+- Understood how to organize data inside a database.
+- Learned the basic process of preparing data for SQL analysis.
 
-weather_records stores each city's weather data.
-pd.DataFrame() converts the records into a table.
-to_csv() exports the dataset for Tableau.
+SQL-
+- Explored weather data using SQL queries.
+- Performed data validation and checked data consistency.
+- Created yearly, monthly and seasonal summaries.
+- Analyzed district-wise and state-wise weather patterns.
+- Practiced GROUP BY, aggregate functions, CASE statements and filtering.
+- Analyzed rainfall and temperature trends.
 
+Power BI:-
+- Connected the weather data to Power BI.
+- Learned about data types, relationships and data modeling.
+- Created DAX measures for different weather KPIs.
+- Built cards, bar charts, line charts, maps and other visuals.
+- Created four dashboard pages for weather analysis.
+- Worked with slicers, bookmarks and report-page tooltips.
+- Improved dashboard layout, colors and formatting.
+
+Git :-
+- Practiced add, commit and push commands.
+- Uploaded the project to GitHub.
+- Used Git LFS for the large Power BI file.
