@@ -2,54 +2,37 @@
 
 ## 1. Introduction
 
-In this project, I used Python and Pandas to inspect, clean, combine, and prepare the historical weather data.
+Python and Pandas were used to inspect, clean, combine, and prepare the INDmet district weather data for analysis.
 
-The original dataset contained separate daily weather files for different districts. I combined these files into one dataset and performed data quality checks before preparing the final dataset for analysis.
+The original dataset contained separate daily weather files for different districts.
 
-## 2. Loading the Data
+## 2. Loading and Combining Data
 
-- Loaded the INDmet ZIP file using Python.
+- Loaded the INDmet dataset from Zenodo.
 - Read the district mapping file.
-- Extracted the daily weather files for each district.
-- Checked the available district IDs and compared them with the mapping file.
+- Extracted the daily weather files.
+- Combined the available district files into one dataset.
+- Added district and state names using the district mapping.
 
 ### Initial Dataset Details
 
 | Details | Count |
 |---|---:|
 | Districts in mapping file | 742 |
-| Available district weather files | 726 |
-| Missing district weather files | 16 |
-| Records after combining | 11,667,546 |
+| Available weather files | 726 |
+| Missing district files | 16 |
+| Combined records | 11,667,546 |
 
-## 3. Combining District Files
+## 3. Data Quality Checks
 
-All available district-wise weather files were combined into a single dataset.
+The following checks were performed:
 
-The district mapping file was used to add the correct district name and state name to each weather record.
-
-The combined dataset contained these columns:
-
-- date
-- ID
-- District
-- STATE
-- rainfall
-- max_temperature
-- min_temperature
-- mean_temperature
-
-## 4. Data Quality Checks
-
-I performed the following checks:
-
-- Checked missing values.
-- Checked duplicate records.
-- Verified date formats and data types.
-- Checked the minimum and maximum dates.
-- Checked the number of unique districts.
-- Checked for negative rainfall values.
-- Checked temperature values for consistency.
+- Missing values
+- Duplicate records
+- Date formats and data types
+- Date range and district count
+- Negative rainfall values
+- Temperature consistency
 
 ### Initial Validation Results
 
@@ -62,37 +45,20 @@ I performed the following checks:
 | Duplicate rows | 0 |
 | Negative rainfall records | 0 |
 
-## 5. Temperature Validation
+## 4. Temperature Validation
 
-I checked whether maximum temperature was lower than minimum temperature.
+A check identified 9 records where maximum temperature was lower than minimum temperature.
 
-A total of 9 records were identified where maximum temperature was lower than minimum temperature.
+These records were not deleted or modified. Instead, a `temperature_quality` column was created:
 
-Instead of changing or deleting these values, I created a new column called `temperature_quality`.
+- **Valid:** Temperature values passed the check.
+- **Review:** Maximum temperature was lower than minimum temperature.
 
-- Valid: Records that passed the temperature check.
-- Review: Records where maximum temperature was lower than minimum temperature.
+## 5. Date Filtering and Feature Creation
 
-This helped me keep the original weather values unchanged while identifying records that need further review.
+The original data covered 1981–2024. For this project, records from 1 January 2000 to 31 December 2024 were selected.
 
-## 6. Date Filtering
-
-The original dataset contained weather records from 1981 to 2024.
-
-For this project, I selected the period from 1 January 2000 to 31 December 2024.
-
-This gave me the main analytical dataset.
-
-| Details | Result |
-|---|---:|
-| Start Date | 2000-01-01 |
-| End Date | 2024-12-31 |
-| Total Records | 6,629,832 |
-| Districts | 726 |
-
-## 7. Additional Date Columns
-
-I created the following columns from the date:
+Additional date columns were created:
 
 - year
 - month
@@ -100,14 +66,12 @@ I created the following columns from the date:
 - quarter
 - season
 
-These columns will help with monthly, quarterly, yearly, and seasonal analysis.
+These columns support monthly, quarterly, yearly, and seasonal analysis.
 
-## 8. Final Data Validation
-
-After cleaning and feature engineering, I performed another round of validation.
+## 6. Final Dataset Validation
 
 | Check | Result |
-|---|---|
+|---|---:|
 | Total records | 6,629,832 |
 | Total columns | 23 |
 | Missing values | 0 |
@@ -115,17 +79,17 @@ After cleaning and feature engineering, I performed another round of validation.
 | Districts | 726 |
 | Date range | 2000–2024 |
 
-## 9. Exporting the Final Dataset
+## 7. Exporting the Final Dataset
 
 The final dataset was saved in two formats:
 
 - CSV: `data/final/india_district_weather_final_2000_2024.csv`
 - Parquet: `data/final/india_district_weather_final_2000_2024.parquet`
 
-I selected Parquet as the primary format because it takes less storage space and is more efficient for working with large datasets.
+Parquet was selected as the primary format because it uses less storage space and handles large datasets efficiently.
 
-## 10. Conclusion
+## 8. Conclusion
 
-After combining and checking the district-wise weather files, I prepared a final dataset containing 6.63 million daily weather records across 726 districts from 2000 to 2024.
+The cleaning and preprocessing steps produced a dataset containing 6,629,832 daily weather records across 726 districts from 2000 to 2024.
 
-The dataset is ready for PostgreSQL database loading and further analysis using SQL and Tableau.
+The final dataset was prepared for PostgreSQL loading, SQL analysis, and Power BI dashboards.
