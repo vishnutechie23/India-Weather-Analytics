@@ -2,72 +2,64 @@
 
 ## 1. Introduction
 
-After cleaning the weather data, I created additional columns using Python and Pandas.
+Python and Pandas were used to create additional columns from the cleaned weather data.
 
-The main purpose of feature engineering was to make the dataset more useful for analysis and to identify different weather patterns.
-
-The final dataset contains 23 columns, including 8 additional features.
+These features help analyze rainfall, temperature, seasonal patterns, and weather deviations.
 
 ## 2. Date-Based Features
 
-I created the following columns using the date column:
+The following columns were created using the `date` column:
 
 | Feature | Description |
 |---|---|
-| year | Extracted year |
-| month | Extracted month number |
-| month_name | Name of the month |
+| year | Year of the record |
+| month | Month number |
+| month_name | Month name |
 | quarter | Quarter of the year |
 | season | Season based on the month |
 
 ### Season Classification
 
-- Summer: March to May
-- Monsoon: June to September
-- Post-Monsoon: October to November
-- Winter: December to February
-
-These categories help compare weather conditions across different seasons.
+- Summer: March–May
+- Monsoon: June–September
+- Post-Monsoon: October–November
+- Winter: December–February
 
 ## 3. Rainfall Features
 
 ### Rainfall Category
 
-I created `rainfall_category` to classify daily rainfall into different intensity levels.
+The `rainfall_category` column classifies daily rainfall:
 
-| Category | Rainfall |
+| Category | Daily Rainfall |
 |---|---|
 | No Rain | 0 mm |
 | Very Light | Greater than 0 and below 2.5 mm |
-| Light | 2.5 to 15.5 mm |
-| Moderate | Greater than 15.5 to 64.4 mm |
-| Heavy | Greater than 64.4 to 115.5 mm |
-| Very Heavy | Greater than 115.5 to 204.4 mm |
+| Light | 2.5–15.5 mm |
+| Moderate | Greater than 15.5–64.4 mm |
+| Heavy | Greater than 64.4–115.5 mm |
+| Very Heavy | Greater than 115.5–204.4 mm |
 | Extremely Heavy | Greater than 204.4 mm |
 
-### Is Rainy Day
+### Rainfall Indicators
 
-The `is_rainy_day` column identifies days when rainfall is greater than 0 mm.
-
-### Is Extreme Rainfall
-
-The `is_extreme_rainfall` column identifies days when rainfall is greater than 64.4 mm.
-
-This includes Heavy, Very Heavy, and Extremely Heavy rainfall categories.
+- `is_rainy_day`: True when rainfall is greater than 0 mm.
+- `is_extreme_rainfall`: True when rainfall is greater than 64.4 mm.
 
 ## 4. Temperature Features
 
-### Temperature Range
+| Feature | Description |
+|---|---|
+| temperature_range | Difference between maximum and minimum temperature |
+| temperature_category | Category based on mean temperature |
+| is_hot_day | True when maximum temperature is 40°C or above |
+| is_cold_day | True when minimum temperature is 5°C or below |
 
-The `temperature_range` column calculates the difference between maximum and minimum temperature.
+### Temperature Range Formula
 
-**Formula:**
+Maximum Temperature − Minimum Temperature
 
-Temperature Range = Maximum Temperature - Minimum Temperature
-
-### Temperature Category
-
-I created `temperature_category` using mean temperature.
+### Temperature Categories
 
 | Category | Mean Temperature |
 |---|---|
@@ -77,59 +69,37 @@ I created `temperature_category` using mean temperature.
 | Warm | 30°C to 35°C |
 | Hot | Above 35°C |
 
-### Is Hot Day
+## 5. Weather Deviation Features
 
-The `is_hot_day` column identifies days when maximum temperature is 40°C or above.
+### Temperature Anomaly
 
-### Is Cold Day
+Compares daily mean temperature with the district's average temperature for the same calendar month.
 
-The `is_cold_day` column identifies days when minimum temperature is 5°C or below.
+**Formula:** Daily Mean Temperature − District Monthly Average Temperature
 
-## 5. Temperature Anomaly
+### Rainfall Deviation
 
-I created `temperature_anomaly` to compare daily mean temperature with the average temperature of the same calendar month for that district.
+Compares daily rainfall with the district's average rainfall for the same calendar month.
 
-**Formula:**
+**Formula:** Daily Rainfall − District Monthly Average Rainfall
 
-Temperature Anomaly = Daily Mean Temperature - District Monthly Average Temperature
+Positive values indicate values above average. Negative values indicate values below average.
 
-A positive value means the temperature was above the district's monthly average.
+Both averages are calculated using data from 2000–2024.
 
-A negative value means the temperature was below the district's monthly average.
+## 6. Feature Summary
 
-## 6. Rainfall Deviation
+The project includes the following additional columns:
 
-I created `rainfall_deviation` to compare daily rainfall with the average rainfall of the same calendar month for that district.
+- **5 Date Features:** year, month, month_name, quarter, season.
+- **9 Weather Features:** rainfall_category, temperature_range, temperature_category, is_hot_day, is_cold_day, is_rainy_day, is_extreme_rainfall, temperature_anomaly, rainfall_deviation.
+- **1 Quality Flag:** temperature_quality.
 
-**Formula:**
+**Total: 15 additional columns.**
 
-Rainfall Deviation = Daily Rainfall - District Monthly Average Rainfall
-
-Positive values indicate rainfall above the monthly average, while negative values indicate rainfall below the monthly average.
-
-## 7. Final Feature Summary
-
-The 8 additional features created for this project are:
-
-1. temperature_range
-2. temperature_category
-3. is_hot_day
-4. is_cold_day
-5. is_rainy_day
-6. is_extreme_rainfall
-7. temperature_anomaly
-8. rainfall_deviation
-
-## 8. Important Notes
+## 7. Important Notes
 
 - Rainfall categories use commonly used IMD daily rainfall intensity thresholds.
-- Temperature categories are created for this project and are not official IMD classifications.
-- Hot-day and cold-day conditions use project-defined thresholds.
-- Temperature anomaly and rainfall deviation use district-level monthly averages calculated across 2000–2024.
-- These deviations are project-defined comparisons and should not be treated as official climate anomalies.
-
-## 9. Conclusion
-
-These additional features make it easier to study rainfall intensity, temperature conditions, seasonal patterns, and changes from district-level monthly averages.
-
-They will also be useful for SQL analysis and Tableau dashboards.
+- Temperature categories and hot/cold-day indicators are project-defined.
+- Weather deviations are based on district-level monthly averages from 2000–2024.
+- These deviations are not official climate anomaly measurements.
