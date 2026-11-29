@@ -4,7 +4,7 @@ An end-to-end data analytics project focused on exploring historical district-le
 
 ## Project Overview
 
-This project uses the INDmet District Data dataset to analyze historical weather information across Indian districts. The goal is to prepare reliable data, perform SQL-based analysis, and build interactive dashboards to understand temperature, rainfall, and weather patterns.
+This project uses the INDmet District Data dataset to analyze historical weather information across Indian districts. The goal is to prepare reliable data, perform SQL-based analysis, and build interactive Power BI dashboards to understand temperature, rainfall, and seasonal weather patterns.
 
 ## Dataset
 
@@ -12,7 +12,7 @@ This project uses the INDmet District Data dataset to analyze historical weather
 - **Period:** 2000–2024
 - **Districts:** 726
 - **Records:** 6,629,832
-- **Format:** CSV and Parquet
+- **Formats:** CSV and Parquet
 
 The dataset contains modelled/reconstructed district-level weather estimates, not direct measurements from weather stations in every district.
 
@@ -22,7 +22,7 @@ The dataset contains modelled/reconstructed district-level weather estimates, no
 - Pandas
 - PostgreSQL
 - SQL
-- Tableau Public
+- Power BI
 - Git and GitHub
 
 ## Project Workflow
@@ -33,8 +33,24 @@ The dataset contains modelled/reconstructed district-level weather estimates, no
 4. District master data preparation
 5. Data quality validation
 6. PostgreSQL database setup
-7. SQL analysis
-8. Tableau dashboard development
+7. SQL-based data analysis
+8. Power BI dashboard development
+
+## Dashboard Preview
+
+The project includes four interactive Power BI dashboard pages.
+
+### 1. Executive Overview
+![Executive Overview](screenshots/01_Executive_Overview.png)
+
+### 2. Rainfall Analysis
+![Rainfall Analysis](screenshots/02_Rainfall_Analysis.png)
+
+### 3. Temperature Analysis
+![Temperature Analysis](screenshots/03_Temperature_Analysis.png)
+
+### 4. Seasonal Analysis
+![Seasonal Analysis](screenshots/04_Seasonal_Analysis.png)
 
 ## Project Structure
 
@@ -46,9 +62,15 @@ India-Weather-Analytics/
 │   └── final/
 ├── documentation/
 ├── notebooks/
+├── PowerBI/
+│   └── India_Weather_Analytics.pbix
 ├── Scripts/
+├── screenshots/
+│   ├── 01_Executive_Overview.png
+│   ├── 02_Rainfall_Analysis.png
+│   ├── 03_Temperature_Analysis.png
+│   └── 04_Seasonal_Analysis.png
 ├── sql/
-├── tableau/
 ├── Flow.txt
 ├── learning.txt
 └── README.md
@@ -61,17 +83,19 @@ India-Weather-Analytics/
 - [x] Feature engineering
 - [x] Data quality validation
 - [x] District master and coordinate preparation
-- [ ] PostgreSQL database setup
-- [ ] SQL analysis
-- [ ] Tableau dashboards
-- [ ] Final project documentation
+- [x] SQL analysis scripts
+- [x] Power BI dashboard development
+- [x] Project documentation
+- [X] Final validation and project review
 
 ## Data Limitations
 
-Weather values are modelled/reconstructed estimates. Some districts do not have weather files in the source dataset. Missing district weather data has not been fabricated.
+- Weather vaues are modelled/reconstructed estimates.
+- Some districts do not have weather files in the source dataset.
+- Missing district weather data has not been fabricated.
 
 ## Author
 
 **Vishnu Dalvi**
 
-[GitHub](https://github.com/vishnutechie23)
+- [GitHub](https://github.com/vishnutechie23)
