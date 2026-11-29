@@ -8,13 +8,31 @@ This project uses the INDmet District Data dataset to analyze historical weather
 
 ## Dataset
 
+- **Dataset Name:** INDmet District Data
 - **Source:** [INDmet District Data – Zenodo](https://zenodo.org/records/15430548)
-- **Period:** 2000–2024
+- **Original Dataset Period:** 1981–2024
+- **Analysis Period:** 2000–2024
 - **Districts:** 726
 - **Records:** 6,629,832
 - **Formats:** CSV and Parquet
 
 The dataset contains modelled/reconstructed district-level weather estimates, not direct measurements from weather stations in every district.
+
+### Dataset Attribution
+
+The original dataset was created by:
+
+- Anuj Prakash Kushwaha
+- Dipesh Singh Chuphal
+- Rajesh Singh
+- Vimal Mishra
+
+**Dataset Citation:**
+
+Kushwaha, A. P., Singh Chuphal, D., Singh, R., & Mishra, V. (2025). *INDmet: A High-Resolution (0.05º) Daily Precipitation and Temperature Dataset for India*. Zenodo.
+
+- **DOI:** [10.5281/zenodo.15430548](https://doi.org/10.5281/zenodo.15430548)
+- **License:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
 
 ## Technology Stack
 
@@ -41,15 +59,19 @@ The dataset contains modelled/reconstructed district-level weather estimates, no
 The project includes four interactive Power BI dashboard pages.
 
 ### 1. Executive Overview
+
 ![Executive Overview](screenshots/01_Executive_Overview.png)
 
 ### 2. Rainfall Analysis
+
 ![Rainfall Analysis](screenshots/02_Rainfall_Analysis.png)
 
 ### 3. Temperature Analysis
+
 ![Temperature Analysis](screenshots/03_Temperature_Analysis.png)
 
 ### 4. Seasonal Analysis
+
 ![Seasonal Analysis](screenshots/04_Seasonal_Analysis.png)
 
 ## Project Structure
@@ -62,6 +84,7 @@ India-Weather-Analytics/
 │   └── final/
 ├── documentation/
 ├── notebooks/
+│   └── 01_indmet_data_processing.ipynb
 ├── PowerBI/
 │   └── India_Weather_Analytics.pbix
 ├── Scripts/
@@ -86,11 +109,11 @@ India-Weather-Analytics/
 - [x] SQL analysis scripts
 - [x] Power BI dashboard development
 - [x] Project documentation
-- [X] Final validation and project review
+- [x] Final validation and project review
 
 ## Data Limitations
 
-- Weather vaues are modelled/reconstructed estimates.
+- Weather values are modelled/reconstructed estimates.
 - Some districts do not have weather files in the source dataset.
 - Missing district weather data has not been fabricated.
 
