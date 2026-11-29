@@ -8,11 +8,16 @@ data/final/*.parquet
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+.pytest_cache/
 
 # Environment
 .env
+.env.*
 venv/
 .venv/
+
+# Logs
+*.log
 
 # System files
 .DS_Store
